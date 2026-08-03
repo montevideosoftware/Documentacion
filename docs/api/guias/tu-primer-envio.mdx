@@ -1,0 +1,191 @@
+---
+id: tu-primer-envio
+title: Tu primer envío
+slug: /api/guias/tu-primer-envio
+---
+
+Esta guía muestra cómo enviar tu primer comprobante electrónico (CFE) a la API, con un ejemplo completo y funcional que puedes adaptar a tu caso.
+
+> Todos los endpoints requieren incluir el encabezado X-API-Key. Si aún no configuraste la autenticación, consulta la guía de ([Autenticación](../primeros-pasos/autenticacion)).
+
+## Endpoint
+
+```
+POST /cfes
+```
+
+## Ejemplo: enviar un e-Ticket
+
+Vamos a enviar un e-Ticket simple, con dos ítems y pago al contado.
+
+```json
+{
+  "Documento": {
+    "CfeId": 101,
+    "IdMoneda": 1,
+    "FmaPagoId": 1,
+    "Detalles": [
+      {
+        "NroLin": 1,
+        "Codigo": "21",
+        "IndFactId": 3,
+        "Nombre": "Alfajores Sierras de Minas merengue x 12",
+        "Cant": 2,
+        "UnidadMedida": "EA",
+        "PreUni": 827.16,
+        "DescuentoPorcentaje": 5
+      },
+      {
+        "NroLin": 2,
+        "Codigo": "2061",
+        "IndFactId": 3,
+        "Nombre": "frutos del bosque unidad",
+        "Cant": 1,
+        "UnidadMedida": "EA",
+        "PreUni": 500
+      }
+    ],
+    "Total": {
+      "TotMntNetoIVATasaBasica": 2071.6,
+      "TotMntIVATasaBasica": 455.75,
+      "TotCantLinDet": 2,
+      "TotMntTotal": 2527.35,
+      "TotMntPagar": 2527.35,
+      "TotIVATasaBasica": 22
+    }
+  },
+  "Emisor": {
+    "SucursalCodigo": 1,
+    "Nombre": "Sucursal 1",
+    "Domicilio": "Av. Principal 1234",
+    "Ciudad": "Montevideo",
+    "Departamento": "Montevideo"
+  }
+}
+```
+
+:::tip
+Este ejemplo usa un e-Ticket (`CfeId: 101`), que no requiere identificar al receptor. Otros tipos de comprobante, como e-Factura, sí lo requieren. Consulta la [referencia de campos de CFEs](../referencia/esquemas/enviar) para conocer las condiciones exactas de cada campo según el tipo de comprobante.
+:::
+
+## Ejemplo con cURL
+
+```bash
+curl -X POST "https://<API_HOST>/cfes" \
+  -H "X-API-Key: <TU_API_KEY>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "Documento": { "CfeId": 101, "...": "..." },
+    "Emisor": { "Nombre": "Sucursal 1", "...": "..." },
+    "Receptor": { "...": "..." }
+  }'
+```
+
+## Ejemplo con Javascript
+
+```javascript
+const response = await fetch("https://<API_HOST>/cfes", {
+  method: "POST",
+  headers: {
+    "X-API-Key": "<TU_API_KEY>",
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    Documento: { CfeId: 101 /* ...resto de campos... */ },
+    Emisor: { Nombre: "Sucursal 1" /* ... */ },
+    Receptor: {
+      /* ... */
+    },
+  }),
+});
+
+const data = await response.json();
+console.log(data);
+```
+
+## Ejemplo con C#
+
+```csharp
+using System.Net.Http;
+using System.Text;
+
+using HttpClient client = new HttpClient();
+
+HttpRequestMessage request = new HttpRequestMessage(
+    HttpMethod.Post,
+    "https://<API_HOST>/cfes");
+
+request.Headers.Add("X-API-Key", "<TU_API_KEY>");
+
+request.Content = new StringContent(
+    """
+    {
+      "Documento": { "CfeId": 101 },
+      "Emisor": { "Nombre": "Sucursal 1" },
+      "Receptor": { }
+    }
+    """,
+    Encoding.UTF8,
+    "application/json");
+
+var response = await client.SendAsync(request);
+
+Console.WriteLine(await response.Content.ReadAsStringAsync());
+```
+
+## Respuesta
+
+Si el envío fue exitoso, la API responde con el CAE asignado y los datos del QR del comprobante:
+
+```json
+{
+  "id": 4821,
+  "serie": "A",
+  "numero": 57,
+  "cfeId": 101,
+  "cfeName": "e-Ticket",
+  "caeData": {
+    "id": 90909090909,
+    "dNro": 1,
+    "hNro": 100,
+    "fecVenc": "2027-10-20"
+  },
+  "qrData": {
+    "codigoSeguridad": "wxqWAM",
+    "urlConsulta": "https://www.efactura.dgi.gub.uy/consultaQR/cfe?210000000012,101,A,57,2527.35,20260715,wxqWAMEU343wzTQ4R/9/VpF+Yfc="
+  },
+  "numeroResolucion": "01/2024",
+  "errors": null
+}
+```
+
+Si algo falla, la API devuelve la misma estructura, pero con `errors` completo:
+
+```json
+{
+  "id": null,
+  "serie": null,
+  "numero": null,
+  "cfeId": null,
+  "cfeName": null,
+  "caeData": null,
+  "qrData": null,
+  "numeroResolucion": null,
+  "errors": [
+    {
+      "code": "INVALID_MODEL",
+      "messages": [
+        "El campo '$.Emisor.SucursalCodigo' tiene un tipo de dato inválido"
+      ],
+      "field": null,
+      "metadata": null
+    }
+  ]
+}
+```
+
+## Próximos pasos
+
+1. Consulta la [referencia de campos de CFEs](../referencia/esquemas/enviar) para ver todos los campos disponibles según el tipo de comprobante que quieras emitir.
+2. Revisa el [manejo de errores y rechazos](../referencia/esquemas/enviar#errores-comunes) para conocer los errores más comunes y cómo resolverlos.
+3. Explora los [tipos de comprobante disponibles](../referencia/tipos-de-comprobantes) para elegir el `CfeId` correcto según tu caso.

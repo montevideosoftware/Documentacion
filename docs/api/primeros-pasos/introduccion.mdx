@@ -1,0 +1,55 @@
+---
+id: api-introduccion
+title: Introducción
+slug: /api/primeros-pasos
+sidebar_position: 1
+---
+
+# Introducción
+
+Bienvenido a la documentación de la API de Facturación Electrónica de **Diecinueve Software**.
+
+Esta API permite centralizar tu facturación, así como gestionar los datos de tu empresa e integrarlo en tu sistema.
+
+## ¿Qué se puede hacer?
+
+- Enviar [comprobantes electrónicos](./referencia/tipos-de-comprobantes)
+- Consultar el estado de un comprobante enviado
+- Verificar estado operativo de la empresa (Certificado, CAEs)
+
+## Requisitos previos
+
+Antes de empezar a integrar, necesitas:
+
+- Una empresa registrada en nuestro sistema.
+- Certificado habilitado cargado en nuestro sistema.
+- CAEs para los documentos que necesites emitir.
+- Un **API Key** para autenticar cada solicitud (ver [Autenticación](./primeros-pasos/autenticacion))
+
+## Entornos disponibles
+
+| Entorno    | Uso                                       |
+| ---------- | ----------------------------------------- |
+| Pruebas    | Pruebas de integración                    |
+| Producción | Comprobantes reales, con validez ante DGI |
+
+:::caution
+Los comprobantes enviados al entorno de pruebas **no tienen validez fiscal**.
+Asegurate de usar la URL de producción una vez que tu integración esté lista.
+:::
+
+## Formato de la API
+
+- Todas las solicitudes y respuestas usan **JSON**.
+- La autenticación se realiza mediante una API Key enviada en el header `X-API-Key`.
+- Los códigos de respuesta HTTP siguen las convenciones estándar (2xx éxito, 4xx error del cliente, 5xx error del servidor).
+
+## Próximos pasos
+
+1. Lee la sección de [Autenticación](./primeros-pasos/autenticacion) para obtener y usar tu API Key.
+2. Explora las [Guías](./guias/tu-primer-envio) para ver un ejemplo completo de envío.
+3. Consulta la referencia de la API para el detalle de cada endpoint.
+
+## ¿Necesitás ayuda?
+
+Si tenés dudas durante la integración, puedes contactarnos en [EMAIL_SOPORTE].

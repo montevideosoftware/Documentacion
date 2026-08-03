@@ -1,0 +1,158 @@
+---
+title: Enviar comprobante
+---
+
+import DetallesFields from "../components/comprobante/DetallesFields";
+import DocumentoFields from "../components/comprobante/DocumentoFields";
+import EmisorFields from "../components/comprobante/EmisorFields";
+import ReceptorFields from "../components/comprobante/ReceptorFields";
+import ReferenciasFields from "../components/comprobante/ReferenciasFields";
+import RetencPercepFields from "../components/comprobante/RetencPercepFields";
+import TotalFields from "../components/comprobante/TotalFields";
+import RespuestaFields from "../components/comprobante/respuesta/RespuestaFields";
+
+## Cuerpo de la solicitud
+
+El siguiente esquema representa la jerarquía visual del payload. Los valores en cada propiedad son ilustrativos; consulta las tablas a continuación para conocer los tipos de datos exactos, valores válidos y reglas de negocio.
+
+<details>
+  <summary>Ver esquema JSON completo de la solicitud</summary>
+```json
+{
+  "Documento": {
+    "CfeId": ...,
+    "FmaPagoId": ...,
+    "FechaEmision": ...,
+    "FechaVencimiento": ...,
+    "TipoTraslado": ...,
+    "CompraId": ...,
+    "InfoAdic": ...,
+    "IdMoneda": ...,
+    "EsIvaIncluido": ...,
+    "GuardarReceptor": ...,
+    "Adenda": ...,
+    "Total": {
+      "TpoCambio": ...,
+      "TotMntNoGrv": ...,
+      "MntExpoyAsim": ...,
+      "MntImpuestoPerc": ...,
+      "MntIVaenSusp": ...,
+      "TotMntNetoIvaTasaMin": ...,
+      "TotMntNetoIVATasaBasica": ...,
+      "MntNetoIVAOtra": ...,
+      "TotMntIVATasaMin": ...,
+      "TotMntIVATasaBasica": ...,
+      "MntIVAOtra": ...,
+      "TotMntTotal": ...,
+      "MntTotRetenido": ...,
+      "MntTotCredFisc": ...,
+      "TotCantLinDet": ...,
+      "MontoNF": ...,
+      "TotMntPagar": ...
+    },
+    "Detalles": [
+      {
+        "NroLin": ...,
+        "Codigo": ...,
+        "TipoCodigo": ...,
+        "IndFactId": ...,
+        "Nombre": ...,
+        "Cant": ...,
+        "UnidadMedida": ...,
+        "PreUni": ...,
+        "DescuentoMonto": ...,
+        "DescuentoPorcentaje": ...,
+        "MontoItem": ...,
+        "RetencPercep": [
+          {
+            "Codigo": ...,
+            "Tasa": ...,
+            "Monto": ...,
+            "Valor": ...,
+            "InfoAdicional": ...
+          }
+        ]
+      }
+    ],
+    "Referencias": [
+      {
+        "Id": ...,
+        "Razon": ...
+      }
+    ]
+  },
+  "Emisor": {
+    "SucursalCodigo": ...,
+    "Nombre": ...,
+    "Domicilio": ...,
+    "Ciudad": ...,
+    "Departamento": ...
+  },
+  "Receptor": {
+    "TipoDocRecepId": ...,
+    "NroDoc": ...,
+    "RznSocial": ...,
+    "Direccion": ...,
+    "Ciudad": ...,
+    "Depto": ...,
+    "CodigoPais": ...
+  }
+}
+```
+</details>
+
+:::note
+Cuando un campo **no sea obligatorio** (ya sea porque es opcional o porque la condición para exigirlo no se cumple), puede omitirse de la solicitud o enviarse con el valor `null`. Ambos comportamientos son equivalentes.
+
+Cuando un campo tenga varias condiciones de obligatoriedad, basta con que **una de ellas se cumpla** para que el campo sea requerido. Cada condición debe cumplirse completamente de forma independiente.
+:::
+
+### Campos de `Documento`
+
+<DocumentoFields />
+
+### Campos de `Documento.Total`
+
+<TotalFields />
+
+### Campos de `Documento.Detalles[]`
+
+<DetallesFields />
+
+### Campos de `Detalles.RetencPercep[]`
+
+<RetencPercepFields />
+
+:::tip
+Si se informan conjuntamente los campos `Tasa` y `Monto`, la API calculará `Valor` automáticamente. En ese caso, no es necesario enviarlo.
+:::
+
+### Campos de `Documento.Referencias[]`
+
+<ReferenciasFields />
+
+:::tip
+Una referencia puede identificar un comprobante específico mediante `Id` o una referencia global mediante `Razon`. Para referencias globales, informa únicamente `Razon`.
+:::
+
+### Campos de `Emisor`
+
+<EmisorFields />
+
+### Campos de `Receptor`
+
+<ReceptorFields />
+
+## Respuesta
+
+<RespuestaFields />
+
+## Errores comunes
+
+Los códigos que puede devolver este endpoint corresponden al [esquema general de errores](./error). A continuación se detallan sus causas más frecuentes y la solución recomendada en el contexto específico del envío de comprobantes.
+
+| Código                               | Causa                                                | Solución                                      |
+| :----------------------------------- | :--------------------------------------------------- | :-------------------------------------------- |
+| [`REQUIRED_FIELD`](#errores-comunes) | El campo no cumple una condición de obligatoriedad.  | Revisar la sección de campos correspondiente. |
+| [`INVALID_FIELD`](#errores-comunes)  | El valor de un campo contiene un valor no permitido. | Revisar la sección de campos correspondiente. |
+| `...`                                | `...`                                                | `...`                                         |

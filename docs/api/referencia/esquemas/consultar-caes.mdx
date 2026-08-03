@@ -1,0 +1,27 @@
+---
+title: Consultar CAEs
+---
+
+import Pendiente from "@site/src/components/Pendiente";
+import CAERequestFields from "../components/CAERequestFields";
+
+<Pendiente />
+
+Este endpoint devuelve los CAEs cargados para la empresa asociada a la API Key utilizada, junto con su estado.
+
+<CAERequestFields />
+
+#### Posibles estados del CAE
+
+| Código            | Significado                                                                          |
+| :---------------- | :----------------------------------------------------------------------------------- |
+| `CAE_OK`          | CAE activo y operativo.                                                              |
+| `CAE_LOW_NUM`     | Se ha utilizado al menos el 80% de la numeración disponible.                         |
+| `CAE_EXP`         | Vence dentro de 1 mes.                                                               |
+| `CAE_LOW_NUM_EXP` | Se ha utilizado al menos el 80% de la numeración disponible y vence dentro de 1 mes. |
+| `CAE_NO_NUM`      | Sin numeración disponible (agotado).                                                 |
+| `CAE_EXPD`        | Vencido.                                                                             |
+
+:::caution
+Si el CAE está agotado o vencido, no será posible emitir para ese tipo de comprobante y serie. Para asegurarse de obtener únicamente los CAEs activos y válidos, se puede filtrar por `valid`.
+:::
