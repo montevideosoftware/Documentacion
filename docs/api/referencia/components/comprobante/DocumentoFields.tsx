@@ -100,6 +100,12 @@ export default function DocumentoFields() {
           description: "Indica si los montos de los ítems ya incluyen IVA.",
         },
         {
+          name: "EsCobranza",
+          type: FieldType.Boolean,
+          description:
+            "Indica si los montos de los ítems reflejan una cobranza propia o adelanto de precios.",
+        },
+        {
           name: "GuardarReceptor",
           type: FieldType.Boolean,
           description:
