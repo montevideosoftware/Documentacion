@@ -47,6 +47,11 @@ export default function CertificateRequestFields() {
             </>
           ),
         },
+        {
+          name: "traceId",
+          type: FieldType.Text,
+          description: "Identificador para rastrear la petición.",
+        },
       ]}
     />
   );

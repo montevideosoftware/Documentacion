@@ -155,7 +155,8 @@ Si el envío fue exitoso, la API responde con el CAE asignado y los datos del QR
     "urlConsulta": "https://www.efactura.dgi.gub.uy/consultaQR/cfe?210000000012,101,A,57,2527.35,20260715,wxqWAMEU343wzTQ4R/9/VpF+Yfc="
   },
   "numeroResolucion": "01/2024",
-  "errors": null
+  "errors": null,
+  "traceId": null
 }
 ```
 
@@ -180,7 +181,8 @@ Si algo falla, la API devuelve la misma estructura, pero con `errors` completo:
       "field": null,
       "metadata": null
     }
-  ]
+  ],
+  "traceId": "2dbde8ff78864a59849e4beb01be3813"
 }
 ```
 

@@ -44,6 +44,8 @@ Asegurate de usar la URL de producción una vez que tu integración esté lista.
 - La autenticación se realiza mediante una API Key enviada en el header `X-API-Key`.
 - Los códigos de respuesta HTTP siguen las convenciones estándar (2xx éxito, 4xx error del cliente, 5xx error del servidor).
 
+Todas las respuestas incluyen el campo `traceId`. En caso de error, contiene un identificador que permite localizar la solicitud en nuestros registros. Si tienes problemas, incluye este valor al contactar con nuestro canal de soporte para que podamos identificar el caso y ayudarte.
+
 ## Próximos pasos
 
 1. Lee la sección de [Autenticación](./primeros-pasos/autenticacion) para obtener y usar tu API Key.
