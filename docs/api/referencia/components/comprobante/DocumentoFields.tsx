@@ -91,6 +91,85 @@ export default function DocumentoFields() {
           ],
         },
         {
+          name: "ClausulaVenta",
+          type: FieldType.Text,
+          required: FieldRequirement.Conditional,
+          description: (
+            <>
+              Cláusula de venta (Incoterm, por ejemplo: FOB o CIF). Admite de 1
+              a 3 letras o el valor literal <code>N/A</code>.
+            </>
+          ),
+          conditions: [
+            requiredIf(
+              <>
+                El tipo de comprobante es{" "}
+                <TipoComprobanteLink family={FamilyLinkType.EFACTURA_EXP} />,{" "}
+                <TipoComprobanteLink family={FamilyLinkType.EFACTURA_EXP_NC} />{" "}
+                o{" "}
+                <TipoComprobanteLink family={FamilyLinkType.EFACTURA_EXP_ND} />
+              </>,
+            ),
+          ],
+        },
+        {
+          name: "ViaTransporte",
+          type: FieldType.Integer,
+          required: FieldRequirement.Conditional,
+          description:
+            "Medio de transporte utilizado para trasladar la mercadería. Si no corresponde, informar el valor 8 (No aplica).",
+          conditions: [
+            requiredIf(
+              <>
+                El tipo de comprobante es{" "}
+                <TipoComprobanteLink family={FamilyLinkType.EFACTURA_EXP} />,{" "}
+                <TipoComprobanteLink family={FamilyLinkType.EFACTURA_EXP_NC} />,{" "}
+                <TipoComprobanteLink family={FamilyLinkType.EFACTURA_EXP_ND} />{" "}
+                o <TipoComprobanteLink family={FamilyLinkType.EREMITO_EXP} />
+              </>,
+            ),
+          ],
+          values: [
+            { value: 1, description: "Marítimo." },
+            { value: 2, description: "Aéreo." },
+            { value: 3, description: "Terrestre." },
+            { value: 8, description: "No aplica." },
+            { value: 9, description: "Otro." },
+          ],
+        },
+        {
+          name: "ModalidadVenta",
+          type: FieldType.Integer,
+          required: FieldRequirement.Conditional,
+          description:
+            "Indica la modalidad de venta de la operación de exportación.",
+          conditions: [
+            requiredIf(
+              <>
+                El tipo de comprobante es{" "}
+                <TipoComprobanteLink family={FamilyLinkType.EFACTURA_EXP} /> o{" "}
+                <TipoComprobanteLink family={FamilyLinkType.EREMITO_EXP} />
+              </>,
+            ),
+          ],
+          values: [
+            {
+              value: 1,
+              description: "Régimen general - Exportación de bienes.",
+            },
+            { value: 2, description: "Consignación." },
+            { value: 3, description: "Precio revisable." },
+            { value: 4, description: "Bienes propios a exclaves aduaneros." },
+            { value: 80, description: "Régimen TAX FREE - Dto. N° 378/2012." },
+            {
+              value: 90,
+              description: "Régimen general - Exportación de servicios.",
+            },
+            { value: 91, description: "Exportación mandante." },
+            { value: 99, description: "Otras transacciones." },
+          ],
+        },
+        {
           name: "TipoTraslado",
           type: FieldType.Integer,
           required: FieldRequirement.Conditional,
