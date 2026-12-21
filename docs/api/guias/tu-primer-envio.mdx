@@ -2,6 +2,7 @@
 id: tu-primer-envio
 title: Tu primer envío
 slug: /api/guias/tu-primer-envio
+sidebar_position: 2
 ---
 
 Esta guía muestra cómo enviar tu primer comprobante electrónico (CFE) a la API, con un ejemplo completo y funcional que puedes adaptar a tu caso.
@@ -160,6 +161,10 @@ Si el envío fue exitoso, la API responde con el CAE asignado y los datos del QR
 }
 ```
 
+:::info
+El comprobante queda **guardado** en el sistema, pero aún no se ha enviado a DGI. Si todo está en orden, puedes [confirmarlo](./confirmar-comprobante) para habilitar su envío.
+:::
+
 Si algo falla, la API devuelve la misma estructura, pero con `errors` completo:
 
 ```json
@@ -188,6 +193,7 @@ Si algo falla, la API devuelve la misma estructura, pero con `errors` completo:
 
 ## Próximos pasos
 
-1. Consulta la [referencia de campos de CFEs](../referencia/esquemas/enviar) para ver todos los campos disponibles según el tipo de comprobante que quieras emitir.
-2. Revisa el [manejo de errores y rechazos](../referencia/esquemas/enviar#errores-comunes) para conocer los errores más comunes y cómo resolverlos.
-3. Explora los [tipos de comprobante disponibles](../referencia/tipos-de-comprobantes) para elegir el `CfeId` correcto según tu caso.
+1. [Confirma el comprobante](./confirmar-comprobante) para que se envíe a DGI.
+2. Consulta la [referencia de campos de CFEs](../referencia/esquemas/enviar) para ver todos los campos disponibles según el tipo de comprobante que quieras emitir.
+3. Revisa el [manejo de errores y rechazos](../referencia/esquemas/enviar#errores-comunes) para conocer los errores más comunes y cómo resolverlos.
+4. Explora los [tipos de comprobante disponibles](../referencia/tipos-de-comprobantes) para elegir el `CfeId` correcto según tu caso.

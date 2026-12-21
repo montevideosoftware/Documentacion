@@ -1,0 +1,62 @@
+---
+id: confirmar-comprobante
+title: Confirmar un comprobante
+slug: /api/guias/confirmar-comprobante
+sidebar_position: 3
+---
+
+import Endpoint, { HttpMethod } from "@site/src/components/Endpoint";
+
+Cuando envías un comprobante a la API, este queda registrado, pero no se envía inmediatamente a DGI. Para continuar con su procesamiento, debes **confirmarlo** mediante una petición adicional. Esto te permite verificar la información antes de autorizar su envío.
+
+> Todos los endpoints requieren incluir el encabezado X-API-Key. Si aún no configuraste la autenticación, consulta la guía de ([Autenticación](../primeros-pasos/autenticacion)).
+
+## ¿Por qué hay que confirmar?
+
+La confirmación es un paso adicional que te permite verificar que el comprobante se registró correctamente y que la información es la esperada antes de autorizar su envío a DGI.
+
+De esta forma, puedes realizar las validaciones u operaciones que necesites antes de continuar con el proceso, evitando envíos accidentales o información incorrecta.
+
+El flujo completo es:
+
+1. Envías el comprobante mediante [`POST /cfes`](./tu-primer-envio).
+2. Verificas la información y realizas las operaciones que consideres necesarias.
+3. Confirmas el comprobante mediante la petición de esta guía. A partir de ese momento, queda habilitado para su envío a DGI.
+
+## Endpoint
+
+{/* TODO: verificar el método y la ruta reales del endpoint */}
+
+<Endpoint method={HttpMethod.POST} endpoint="/cfes/{id}/confirmar" />
+
+| Parámetro | Descripción                                                                                                 |
+| --------- | ----------------------------------------------------------------------------------------------------------- |
+| `id`      | Identificador del comprobante: el campo [`id`](../referencia/esquemas/enviar#id) de la respuesta del envío. |
+
+## Ejemplo con cURL
+
+```bash
+curl -X POST "https://<API_HOST>/cfes/4821/confirmar" \
+  -H "X-API-Key: <TU_API_KEY>"
+```
+
+#### Respuesta
+
+Si la confirmación fue exitosa, la API responde `200 OK` **sin cuerpo**.
+
+:::info
+La confirmación es **idempotente**: si el comprobante ya estaba confirmado, la API responde `200 OK` igual y no realiza ningún cambio. Puedes reintentar la petición sin riesgo de duplicar el envío.
+:::
+
+**En caso de error**
+
+La API solo devuelve un error si no logra registrar la confirmación por un fallo interno. En ese caso la confirmación no se aplica, y puedes reintentar la petición.
+
+:::tip
+Si no puedes confirmar el comprobante desde tu sistema, contacta con soporte para solicitar que lo hagan desde la web.
+:::
+
+## Próximos pasos
+
+1. Revisa el [manejo de errores y rechazos](../referencia/esquemas/enviar#errores-comunes) para conocer los errores más comunes y cómo resolverlos.
+2. Consulta la [referencia de campos de CFEs](../referencia/esquemas/enviar) para ver todos los campos disponibles según el tipo de comprobante que quieras emitir.
