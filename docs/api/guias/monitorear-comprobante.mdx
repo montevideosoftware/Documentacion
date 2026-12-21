@@ -1,0 +1,136 @@
+---
+id: monitorear-comprobante
+title: Monitorear un comprobante
+slug: /api/guias/monitorear-comprobante
+sidebar_position: 4
+---
+
+import Endpoint, { HttpMethod } from "@site/src/components/Endpoint";
+
+Puedes consultar el estado de un comprobante para conocer su situación actual dentro del proceso de emisión. La respuesta incluye el historial de estados y, en caso de rechazo por parte de DGI, el motivo y el detalle informado.
+
+> Todos los endpoints requieren incluir el encabezado X-API-Key. Si aún no configuraste la autenticación, consulta la guía de [Autenticación](../primeros-pasos/autenticacion).
+
+## Endpoint
+
+<Endpoint method={HttpMethod.GET} endpoint="/cfes/{id}/status" />
+
+| Parámetro | Descripción                                                                                                 |
+| --------- | ----------------------------------------------------------------------------------------------------------- |
+| `id`      | Identificador del comprobante: el campo [`id`](../referencia/esquemas/enviar#id) de la respuesta del envío. |
+
+## Ejemplo con cURL
+
+```bash
+curl -X GET "https://<API_HOST>/cfes/10001/status" \
+  -H "X-API-Key: <TU_API_KEY>"
+```
+
+## Respuesta
+
+Si la consulta fue exitosa, la API devuelve el estado actual del comprobante y su historial de estados, ordenado del más reciente al más antiguo.
+
+**Ejemplo: comprobante aceptado**
+
+```json
+{
+  "id": 10001,
+  "status": "Aceptado",
+  "history": [
+    {
+      "status": "Aceptado",
+      "code": null,
+      "reason": null,
+      "detail": null,
+      "createdAt": "2026-11-16T16:50:03.0735518"
+    },
+    {
+      "status": "Sobre Recibido",
+      "code": null,
+      "reason": null,
+      "detail": null,
+      "createdAt": "2026-11-16T16:40:03.5696773"
+    },
+    {
+      "status": "Pendiente",
+      "code": null,
+      "reason": null,
+      "detail": null,
+      "createdAt": "2026-11-16T16:37:34.6937507"
+    },
+    {
+      "status": "Guardado",
+      "code": null,
+      "reason": null,
+      "detail": null,
+      "createdAt": "2026-11-16T16:37:34.5373635"
+    }
+  ],
+  "errors": null,
+  "traceId": "43914ca04c1d760ec0ead535c71dc59c"
+}
+```
+
+**Ejemplo: comprobante rechazado**
+
+Cuando un comprobante es rechazado, el historial incluye información adicional sobre el rechazo, como el código, el motivo y el detalle informado por DGI.
+
+```json
+{
+  "id": 10002,
+  "status": "Rechazado",
+  "history": [
+    {
+      "status": "Rechazado",
+      "code": "E05",
+      "reason": "No_cumple_validaciones_de_Formato_comprobantes",
+      "detail": "Campo A117-MntNetoIVATasaBasica no coincide con la suma de los items del detalle",
+      "createdAt": "2026-11-10T15:00:03.4993824"
+    },
+    {
+      "status": "Sobre Recibido",
+      "code": null,
+      "reason": null,
+      "detail": null,
+      "createdAt": "2026-11-10T14:50:04.7459708"
+    },
+    {
+      "status": "Pendiente",
+      "code": null,
+      "reason": null,
+      "detail": null,
+      "createdAt": "2026-11-10T14:44:53.8226018"
+    }
+  ],
+  "errors": null
+}
+```
+
+## En caso de error
+
+Si no se encuentra un comprobante asociado al identificador proporcionado, la API devuelve un error.
+
+```json
+{
+  "id": null,
+  "status": null,
+  "history": null,
+  "errors": [
+    {
+      "code": "INVALID_MODEL",
+      "messages": [
+        "No se encontró el comprobante con ID 10003 para la empresa especificada."
+      ],
+      "field": null,
+      "metadata": null
+    }
+  ],
+  "traceId": "4b1829602b0108b5c78dcbface063c88"
+}
+```
+
+## Próximos pasos
+
+1. Consulta la [referencia de la respuesta](../referencia/esquemas/estado-comprobante) para conocer la descripción de sus campos.
+2. Si el comprobante está pendiente de confirmación, consulta la guía para [confirmar un comprobante](./confirmar-comprobante).
+3. Si el comprobante fue rechazado, revisa el código, el motivo y el detalle incluidos en el historial para identificar el problema informado por DGI.

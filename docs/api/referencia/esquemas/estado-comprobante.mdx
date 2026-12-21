@@ -1,0 +1,29 @@
+---
+title: Estado de un comprobante
+sidebar_position: 4
+---
+
+import Pendiente from "@site/src/components/Pendiente";
+import StatusResponseFields from "../components/StatusResponseFields";
+import StatusHistoryResponseFields from "../components/StatusHistoryResponseFields";
+
+<Pendiente />
+
+Este endpoint devuelve el estado de
+
+<StatusResponseFields />
+
+### Campos de `history`
+
+<StatusHistoryResponseFields />
+
+#### Estados del comprobante
+
+| Estado            | Significado                                                                                                                                                    |
+| :---------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Guardado`        | El comprobante fue registrado correctamente en la API, pero aún no fue confirmado para su procesamiento.                                                       |
+| `Pendiente`       | El comprobante fue confirmado y está pendiente de ser enviado a DGI.                                                                                           |
+| `Sobre Recibido`  | DGI recibió el sobre que contiene el comprobante y se encuentra procesándolo.                                                                                  |
+| `Sobre Rechazado` | DGI rechazó el sobre durante las validaciones preliminares, por lo que el comprobante no llegó a almacenarse en su sistema ni se incluye en el reporte diario. |
+| `Aceptado`        | DGI aceptó el comprobante.                                                                                                                                     |
+| `Rechazado`       | DGI almacenó el comprobante, pero lo rechazó luego de su procesamiento.                                                                                        |
