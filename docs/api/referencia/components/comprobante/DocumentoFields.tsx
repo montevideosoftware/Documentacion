@@ -57,6 +57,18 @@ export default function DocumentoFields() {
             "Fecha de vencimiento, si aplica (por ejemplo, ventas a crédito).",
         },
         {
+          name: "MontoBruto",
+          type: FieldType.Integer,
+          description: (
+            <>
+              Indica cómo se expresan los importes de las líneas de detalle y
+              qué conceptos se consideran incluidos en ellos. Si{" "}
+              <Link to="#EsIVAIncluido">EsIVAIncluido</Link> es true, se asigna
+              automáticamente y puede omitirse.
+            </>
+          ),
+        },
+        {
           name: "TipoTraslado",
           type: FieldType.Integer,
           required: FieldRequirement.Conditional,
@@ -95,9 +107,15 @@ export default function DocumentoFields() {
           ],
         },
         {
-          name: "EsIvaIncluido",
+          name: "EsIVAIncluido",
           type: FieldType.Boolean,
-          description: "Indica si los montos de los ítems ya incluyen IVA.",
+          description: (
+            <>
+              Indica si los importes de las líneas de detalle incluyen IVA. Si
+              es true, el campo <Link to="#MontoBruto">MontoBruto</Link> se
+              asigna automáticamente y no es necesario enviarlo.
+            </>
+          ),
         },
         {
           name: "EsCobranza",
