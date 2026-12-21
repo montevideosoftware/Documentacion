@@ -69,6 +69,12 @@ Vamos a enviar un e-Ticket simple, con dos ítems y pago al contado.
 Este ejemplo usa un e-Ticket (`CfeId: 101`), que no requiere identificar al receptor. Otros tipos de comprobante, como e-Factura, sí lo requieren. Consulta la [referencia de campos de CFEs](../referencia/esquemas/enviar) para conocer las condiciones exactas de cada campo según el tipo de comprobante.
 :::
 
+:::info[Receptor obligatorio]
+DGI permite emitir un e-Ticket sin identificar al receptor siempre que el monto total no supere las 5.000 UI. Si se supera ese límite, es obligatorio informar sus datos.
+
+Para convertir el límite a pesos, se utiliza el valor de la UI al 31 de diciembre del año anterior. En 2026, se toma el valor correspondiente al 31/12/2025 ($ 6,423400), por lo que el límite equivale a **$ 32.117** (5.000 × $ 6,423400).
+:::
+
 ## Ejemplo con cURL
 
 ```bash
