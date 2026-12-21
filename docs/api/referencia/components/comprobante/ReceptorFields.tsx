@@ -225,6 +225,13 @@ export default function ReceptorFields() {
             ),
           ],
         },
+        {
+          name: "LugarDestEnt",
+          type: FieldType.Text,
+          required: FieldRequirement.Optional,
+          description:
+            "Lugar de destino o entrega de la mercadería al receptor.",
+        },
       ]}
     />
   );

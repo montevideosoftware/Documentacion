@@ -58,6 +58,12 @@ export default function CAERequestFields() {
           description: "Fecha de vencimiento del CAE.",
         },
         {
+          name: "caeEspecial",
+          type: FieldType.Integer,
+          description:
+            "Identifica el tipo de CAE especial asociado al contribuyente.",
+        },
+        {
           name: "uNro",
           type: FieldType.Text,
           description: "Último número utilizado del CAE.",

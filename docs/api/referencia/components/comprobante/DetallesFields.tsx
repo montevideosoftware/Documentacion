@@ -24,7 +24,11 @@ export default function DetallesFields() {
         {
           name: "TipoCodigo",
           type: FieldType.Text,
-          description: "Tipo de codificación utilizada en `Codigo`.",
+          description: (
+            <>
+              Tipo de codificación utilizada en <code>Codigo</code>.
+            </>
+          ),
         },
         {
           name: "IndFactId",
