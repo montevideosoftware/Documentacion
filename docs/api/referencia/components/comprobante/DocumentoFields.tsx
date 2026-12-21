@@ -171,6 +171,19 @@ export default function DocumentoFields() {
             </>
           ),
         },
+        {
+          name: "DscRcgGlobal",
+          type: FieldType.Array,
+          description: (
+            <>
+              Descuentos y recargos globales del comprobante (
+              <Link to="#campos-de-documentodscrcgglobal">
+                ver detalles abajo
+              </Link>
+              ).
+            </>
+          ),
+        },
       ]}
     />
   );

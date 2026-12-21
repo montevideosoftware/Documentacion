@@ -7,6 +7,7 @@ import DocumentoFields from "../components/comprobante/DocumentoFields";
 import EmisorFields from "../components/comprobante/EmisorFields";
 import ReceptorFields from "../components/comprobante/ReceptorFields";
 import ReferenciasFields from "../components/comprobante/ReferenciasFields";
+import DscRcgGlobalFields from "../components/comprobante/DscRcgGlobalFields";
 import RetencPercepFields from "../components/comprobante/RetencPercepFields";
 import TotalFields from "../components/comprobante/TotalFields";
 import RespuestaFields from "../components/comprobante/respuesta/RespuestaFields";
@@ -136,6 +137,10 @@ Si se informan conjuntamente los campos `Tasa` y `Monto`, la API calculará `Val
 :::tip
 Puedes referenciar un comprobante específico mediante `Id` o enviando cada uno de sus datos. Para referencias globales, informa únicamente `Razon`.
 :::
+
+### Campos de `Documento.DscRcgGlobal[]`
+
+<DscRcgGlobalFields />
 
 ### Campos de `Emisor`
 
