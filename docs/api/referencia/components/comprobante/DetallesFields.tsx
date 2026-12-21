@@ -31,6 +31,20 @@ export default function DetallesFields() {
           ),
         },
         {
+          name: "Codigo2",
+          type: FieldType.Text,
+          description: "Código adicional del ítem en tu propio catálogo.",
+        },
+        {
+          name: "TipoCodigo2",
+          type: FieldType.Text,
+          description: (
+            <>
+              Tipo de codificación utilizada en <code>Codigo2</code>.
+            </>
+          ),
+        },
+        {
           name: "IndFactId",
           type: FieldType.Integer,
           required: FieldRequirement.Conditional,
