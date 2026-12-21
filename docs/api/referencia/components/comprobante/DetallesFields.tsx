@@ -1,5 +1,6 @@
 import Link from "@docusaurus/Link";
 import { FieldType } from "../../../../../src/models/FieldColumn";
+import { IndFacts } from "../constants/indfact";
 import TipoComprobanteLink, { FamilyLinkType } from "../TipoComprobanteLink";
 import RequestFieldsTable, {
   FieldRequirement,
@@ -58,6 +59,7 @@ export default function DetallesFields() {
               </>,
             ),
           ],
+          values: IndFacts,
         },
         {
           name: "Nombre",
@@ -130,14 +132,7 @@ export default function DetallesFields() {
           name: "MontoItem",
           type: FieldType.Decimal,
           required: FieldRequirement.Optional,
-          description: (
-            <>
-              Monto total del ítem.
-              <br />
-              <br />
-              Si se envía, debe corresponderse con <code>EsIvaIncluido</code>.
-            </>
-          ),
+          description: "Monto total del ítem.",
         },
         {
           name: "RetencPercep",

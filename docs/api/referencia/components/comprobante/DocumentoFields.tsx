@@ -1,5 +1,6 @@
 import Link from "@docusaurus/Link";
 import { FieldType } from "../../../../../src/models/FieldColumn";
+import { IdMonedas } from "../constants/idmoneda";
 import TipoComprobanteLink, { FamilyLinkType } from "../TipoComprobanteLink";
 import RequestFieldsTable, {
   FieldRequirement,
@@ -39,6 +40,10 @@ export default function DocumentoFields() {
               </>,
             ),
           ],
+          values: [
+            { value: 1, description: "Contado." },
+            { value: 2, description: "Crédito." },
+          ],
         },
         {
           name: "FechaEmision",
@@ -67,6 +72,23 @@ export default function DocumentoFields() {
               automáticamente y puede omitirse.
             </>
           ),
+          values: [
+            {
+              value: 1,
+              description:
+                "Importes de las líneas de detalle expresados con IVA incluido.",
+            },
+            {
+              value: 2,
+              description:
+                "Importes de las líneas de detalle expresados con IMEBA y adicionales incluidos.",
+            },
+            {
+              value: 3,
+              description:
+                "Líneas de detalle correspondientes a ventas de contribuyentes con obligación de IVA mínimo, Monotributo o Monotributo Social MIDES.",
+            },
+          ],
         },
         {
           name: "TipoTraslado",
@@ -80,6 +102,10 @@ export default function DocumentoFields() {
                 <TipoComprobanteLink family={FamilyLinkType.EREMITO} />
               </>,
             ),
+          ],
+          values: [
+            { value: 1, description: "Venta." },
+            { value: 2, description: "Traslados internos." },
           ],
         },
         {
@@ -105,6 +131,7 @@ export default function DocumentoFields() {
               </>,
             ),
           ],
+          values: IdMonedas,
         },
         {
           name: "EsIVAIncluido",

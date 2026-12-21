@@ -1,4 +1,6 @@
+import Link from "@docusaurus/Link";
 import { FieldType } from "../../../../../src/models/FieldColumn";
+import { IdMonedas } from "../constants/idmoneda";
 import RequestFieldsTable, {
   FieldRequirement,
   requiredIf,
@@ -18,7 +20,15 @@ export default function ReferenciasFields() {
           name: "CfeId",
           type: FieldType.Integer,
           required: FieldRequirement.Conditional,
-          description: "Identificador del comprobante a referenciar.",
+          description: (
+            <>
+              Identifica el{" "}
+              <Link to="../../referencia/tipos-de-comprobantes">
+                tipo de comprobante
+              </Link>{" "}
+              a referenciar.
+            </>
+          ),
           conditions: [
             requiredIf(
               <>
@@ -101,6 +111,7 @@ export default function ReferenciasFields() {
               </>,
             ),
           ],
+          values: IdMonedas,
         },
         {
           name: "TipoCambio",

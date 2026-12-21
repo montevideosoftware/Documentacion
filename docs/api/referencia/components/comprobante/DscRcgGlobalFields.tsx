@@ -1,4 +1,5 @@
 import { FieldType } from "../../../../../src/models/FieldColumn";
+import { IndFacts } from "../constants/indfact";
 import RequestFieldsTable, { FieldRequirement } from "./RequestFieldsTable";
 
 export default function DscRcgGlobalFields() {
@@ -11,6 +12,16 @@ export default function DscRcgGlobalFields() {
           required: FieldRequirement.Required,
           description:
             "Indica si el concepto corresponde a un descuento (D) o un recargo (R).",
+          values: [
+            {
+              value: "D",
+              description: "Descuento.",
+            },
+            {
+              value: "R",
+              description: "Recargo.",
+            },
+          ],
         },
         {
           name: "Tipo",
@@ -18,6 +29,16 @@ export default function DscRcgGlobalFields() {
           required: FieldRequirement.Required,
           description:
             "Indica si el valor del descuento o recargo se expresa como un importe fijo ($) o como un porcentaje (%).",
+          values: [
+            {
+              value: 1,
+              description: "Importe fijo ($).",
+            },
+            {
+              value: 2,
+              description: "Porcentaje (%).",
+            },
+          ],
         },
         {
           name: "Codigo",
@@ -45,6 +66,7 @@ export default function DscRcgGlobalFields() {
           required: FieldRequirement.Required,
           description:
             "Indicador de facturación al que se aplica el descuento o recargo.",
+          values: IndFacts,
         },
       ]}
     />

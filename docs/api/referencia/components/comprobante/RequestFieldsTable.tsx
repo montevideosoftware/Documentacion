@@ -12,9 +12,15 @@ export type ConditionGroup = {
   items: React.ReactNode[];
 };
 
+export type FieldValue = {
+  value: string | number | boolean;
+  description: React.ReactNode;
+};
+
 export type RequestField = {
   required?: FieldRequirement;
   conditions?: ConditionGroup[];
+  values?: FieldValue[];
 } & FieldColumn;
 
 export function requiredIf(...items: React.ReactNode[]): ConditionGroup {
@@ -69,6 +75,25 @@ function ConditionsBlock({ groups }: { groups: ConditionGroup[] }) {
   );
 }
 
+function AllowedValues({ values }: { values: FieldValue[] }) {
+  if (!values.length) return null;
+
+  return (
+    <details className="field-values">
+      <summary>Ver valores permitidos</summary>
+
+      <ul className="field-values-list">
+        {values.map((item) => (
+          <li key={String(item.value)}>
+            <code>{String(item.value)}</code>
+            <span>{item.description}</span>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
 export default function RequestFieldsTable({
   fields,
 }: {
@@ -92,8 +117,11 @@ export default function RequestFieldsTable({
             </div>
             <RequirementBadge value={field.required} />
           </div>
-          <p className="field-description">{field.description}</p>
-          {field.conditions && <ConditionsBlock groups={field.conditions} />}
+          <div className="field-row-content">
+            <p className="field-description">{field.description}</p>
+            {field.conditions && <ConditionsBlock groups={field.conditions} />}
+            {field.values && <AllowedValues values={field.values} />}
+          </div>
         </div>
       ))}
     </div>

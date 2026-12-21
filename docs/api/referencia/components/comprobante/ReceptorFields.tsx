@@ -1,3 +1,4 @@
+import Link from "@docusaurus/Link";
 import { FieldType } from "../../../../../src/models/FieldColumn";
 import TipoComprobanteLink, { FamilyLinkType } from "../TipoComprobanteLink";
 import RequestFieldsTable, {
@@ -34,6 +35,15 @@ export default function ReceptorFields() {
               </>,
               <>La sumatoria de los montos netos supera el tope establecido</>,
             ),
+          ],
+          values: [
+            { value: 1, description: "NIE." },
+            { value: 2, description: "RUC." },
+            { value: 3, description: "CI." },
+            { value: 4, description: "Otro." },
+            { value: 5, description: "Pasaporte." },
+            { value: 6, description: "DNI." },
+            { value: 7, description: "NIFE." },
           ],
         },
         {
@@ -195,7 +205,15 @@ export default function ReceptorFields() {
           name: "CodigoPais",
           type: FieldType.Text,
           required: FieldRequirement.Conditional,
-          description: "Código de país del receptor.",
+          description: (
+            <>
+              Código de país del receptor, expresado según el estándar{" "}
+              <Link to="https://www.iso.org/glossary-for-iso-3166.html">
+                ISO 3166-1 alfa-2
+              </Link>
+              , compuesto por dos letras (por ejemplo: UY, AR, BR).
+            </>
+          ),
           conditions: [
             requiredIf(
               <>

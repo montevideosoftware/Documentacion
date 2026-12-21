@@ -22,6 +22,12 @@
   gap: 10px;
 }
 
+.field-row-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .field-row-title {
   display: flex;
   align-items: center;
@@ -43,7 +49,6 @@
 }
 
 .field-conditions {
-  margin-top: 8px;
   background: var(--ifm-color-emphasis-100);
   border-left: 2px solid var(--ifm-color-warning);
   border-radius: 0 4px 4px 0;
@@ -71,4 +76,47 @@
 
 .condition-list li + li {
   margin-top: 2px;
+}
+
+.field-values {
+  font-size: 13px;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.field-values summary {
+  display: list-item;
+  width: 100%;
+  color: var(--ifm-color-primary);
+  line-height: 1.4;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.15s ease;
+}
+
+.field-values summary:hover {
+  color: var(--ifm-color-primary-dark);
+}
+
+.field-values-list {
+  display: grid;
+  grid-template-columns: max-content 1fr; /* ancho del code más largo */
+  gap: 4px 12px;
+  margin: 0;
+  padding: 8px 0 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--ifm-color-emphasis-800);
+  line-height: 1.6;
+}
+
+.field-values-list li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid; /* hereda las columnas del ul */
+  align-items: baseline;
+  margin: 0;
+}
+
+.field-values-list code {
+  justify-self: end;
 }
