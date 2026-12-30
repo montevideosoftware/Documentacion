@@ -8,6 +8,10 @@ const config: Config = {
   title: "Documentación - Diecinueve Software",
   favicon: "img/favicon.ico",
 
+  customFields: {
+    supportEmail: process.env.SUPPORT_EMAIL,
+  },
+
   future: {
     v4: true,
   },

@@ -6,6 +6,7 @@ sidebar_position: 3
 ---
 
 import Endpoint, { HttpMethod } from "@site/src/components/Endpoint";
+import SupportContact from "@site/src/components/SupportContact";
 import APIKeyNote from "@site/src/components/APIKeyNote";
 
 Cuando envías un comprobante a la API, este queda registrado, pero no se envía inmediatamente a DGI. Para continuar con su procesamiento, debes **confirmarlo** mediante una petición adicional. Esto te permite verificar la información antes de autorizar su envío.
@@ -54,7 +55,7 @@ La confirmación es **idempotente**: si el comprobante ya estaba confirmado, la 
 La API solo devuelve un error si no logra registrar la confirmación por un fallo interno. En ese caso la confirmación no se aplica, y puedes reintentar la petición.
 
 :::tip
-Si no puedes confirmar el comprobante desde tu sistema, contacta con soporte para solicitar que lo hagan desde la web.
+En caso de inconvenientes para confirmar el comprobante, <SupportContact />
 :::
 
 ## Próximos pasos
