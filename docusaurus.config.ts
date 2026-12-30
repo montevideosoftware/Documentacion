@@ -94,6 +94,20 @@ const config: Config = {
       additionalLanguages: ["csharp"],
     },
   } satisfies Preset.ThemeConfig,
+
+  plugins: [
+    [
+      "@docusaurus/plugin-client-redirects",
+      {
+        redirects: [
+          {
+            to: "/docs/api/guias/enviar-comprobante",
+            from: ["/docs/api/guias/tu-primer-envio"],
+          },
+        ],
+      },
+    ],
+  ],
 };
 
 export default config;
