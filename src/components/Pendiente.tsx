@@ -6,8 +6,8 @@ export default function Pendiente({ children }: { children: ReactNode }) {
     <Admonition type="info" title="Documentación en desarrollo">
       {children ?? (
         <>
-          Esta sección todavía está en desarrollo y puede estar incompleta. Se
-          irá ampliando en próximas actualizaciones.
+          Esta sección puede estar incompleta y se ampliará en próximas
+          actualizaciones.
         </>
       )}
     </Admonition>

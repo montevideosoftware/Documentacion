@@ -9,7 +9,7 @@ export default function CAERequestFields() {
         {
           name: "id",
           type: FieldType.Integer,
-          description: "Identificador interno del CAE en el sistema,",
+          description: "Identificador interno del CAE en el sistema.",
         },
         {
           name: "tcfe",
@@ -17,20 +17,16 @@ export default function CAERequestFields() {
           description: (
             <>
               Identifica el{" "}
-              <Link to="../tipos-de-comprobantes">tipo de comprobante</Link>{" "}
-              donde puede utilizarse el CAE.
+              <Link to="../tipos-de-comprobantes">tipo de comprobante</Link> en
+              el que puede utilizarse el CAE.
             </>
           ),
         },
         {
           name: "tcfeName",
           type: FieldType.Text,
-          description: (
-            <>
-              Nombre descriptivo del tipo de comprobante donde puede utilizarse
-              el CAE.
-            </>
-          ),
+          description:
+            "Nombre descriptivo del tipo de comprobante en el que puede utilizarse el CAE.",
         },
         {
           name: "serie",

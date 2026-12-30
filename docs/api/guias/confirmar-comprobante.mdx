@@ -9,25 +9,21 @@ import Endpoint, { HttpMethod } from "@site/src/components/Endpoint";
 import SupportContact from "@site/src/components/SupportContact";
 import APIKeyNote from "@site/src/components/APIKeyNote";
 
-Cuando envías un comprobante a la API, este queda registrado, pero no se envía inmediatamente a DGI. Para continuar con su procesamiento, debes **confirmarlo** mediante una petición adicional. Esto te permite verificar la información antes de autorizar su envío.
+Al enviar un comprobante a la API, este queda registrado en el sistema, pero todavía no se envía a DGI. Para habilitar su envío, es necesario confirmarlo mediante una petición adicional.
 
 <APIKeyNote />
 
-## ¿Por qué hay que confirmar?
+## ¿Por qué es necesario confirmar?
 
-La confirmación es un paso adicional que te permite verificar que el comprobante se registró correctamente y que la información es la esperada antes de autorizar su envío a DGI.
+La confirmación permite verificar la información registrada y realizar las operaciones necesarias antes de autorizar el envío, evitando envíos accidentales o comprobantes con información incorrecta.
 
-De esta forma, puedes realizar las validaciones u operaciones que necesites antes de continuar con el proceso, evitando envíos accidentales o información incorrecta.
+El flujo completo es el siguiente:
 
-El flujo completo es:
-
-2. Verificas la información y realizas las operaciones que consideres necesarias.
-3. Confirmas el comprobante mediante la petición de esta guía. A partir de ese momento, queda habilitado para su envío a DGI.
 1. Enviar el comprobante mediante [`POST /cfes`](./enviar-comprobante).
+2. Verificar la información registrada y realizar las operaciones necesarias.
+3. Confirmar el comprobante mediante la petición de esta guía. A partir de ese momento, queda habilitado para su envío a DGI.
 
 ## Endpoint
-
-{/* TODO: verificar el método y la ruta reales del endpoint */}
 
 <Endpoint method={HttpMethod.POST} endpoint="/cfes/{id}/confirmar" />
 
@@ -35,24 +31,17 @@ El flujo completo es:
 | --------- | ----------------------------------------------------------------------------------------------------------- |
 | `id`      | Identificador del comprobante: el campo [`id`](../referencia/esquemas/enviar#id) de la respuesta del envío. |
 
-## Ejemplo con cURL
+## Respuesta
 
-```bash
-curl -X POST "https://<API_HOST>/cfes/4821/confirmar" \
-  -H "X-API-Key: <TU_API_KEY>"
-```
-
-#### Respuesta
-
-Si la confirmación fue exitosa, la API responde `200 OK` **sin cuerpo**.
+Si la confirmación se procesa correctamente, la API responde `200 OK` sin devolver un cuerpo.
 
 :::info
-La confirmación es **idempotente**: si el comprobante ya estaba confirmado, la API responde `200 OK` igual y no realiza ningún cambio. Puedes reintentar la petición sin riesgo de duplicar el envío.
+La confirmación es **idempotente**: si el comprobante ya estaba confirmado, la API responde `200 OK` igualmente y no realiza ningún cambio. Por lo tanto, es posible reintentar la petición sin riesgo de duplicar el envío.
 :::
 
-**En caso de error**
+**En caso de error:**
 
-La API solo devuelve un error si no logra registrar la confirmación por un fallo interno. En ese caso la confirmación no se aplica, y puedes reintentar la petición.
+La API solo devuelve un error si se produce un fallo interno al registrar la confirmación. En ese caso, el comprobante no queda confirmado y es posible reintentar la petición.
 
 :::tip
 En caso de inconvenientes para confirmar el comprobante, <SupportContact />
@@ -60,5 +49,5 @@ En caso de inconvenientes para confirmar el comprobante, <SupportContact />
 
 ## Próximos pasos
 
-1. Revisa el [manejo de errores y rechazos](../referencia/esquemas/enviar#errores-comunes) para conocer los errores más comunes y cómo resolverlos.
-2. Consulta la [referencia de campos de CFEs](../referencia/esquemas/enviar) para ver todos los campos disponibles según el tipo de comprobante que quieras emitir.
+- Consultar el apartado de [errores comunes](../referencia/esquemas/enviar#errores-comunes) para conocer los más frecuentes y cómo resolverlos.
+- Continuar con el [monitoreo del comprobante](./monitorear-comprobante) para consultar su estado y conocer el resultado de su procesamiento en DGI.

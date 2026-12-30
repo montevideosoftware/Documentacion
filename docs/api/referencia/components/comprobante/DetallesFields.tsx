@@ -20,7 +20,7 @@ export default function DetallesFields() {
         {
           name: "Codigo",
           type: FieldType.Text,
-          description: "Código del ítem en tu propio catálogo.",
+          description: "Código del ítem en el catálogo de origen.",
         },
         {
           name: "TipoCodigo",

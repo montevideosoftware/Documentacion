@@ -13,12 +13,13 @@ import RetencPercepFields from "../components/comprobante/RetencPercepFields";
 import TotalFields from "../components/comprobante/TotalFields";
 import RespuestaFields from "../components/comprobante/respuesta/RespuestaFields";
 
-## Cuerpo de la solicitud
+## Campos de la solicitud
 
-El siguiente esquema representa la jerarquía visual del payload. Los valores en cada propiedad son ilustrativos; consulta las tablas a continuación para conocer los tipos de datos exactos, valores válidos y reglas de negocio.
+El siguiente esquema muestra la estructura general de la solicitud. Los valores son ilustrativos; las tablas siguientes detallan los tipos de datos, los valores admitidos y las condiciones de cada campo.
 
 <details>
-  <summary>Ver esquema JSON completo de la solicitud</summary>
+  <summary>Ver estructura de la solicitud</summary>
+
 ```json
 {
   "Documento": {
@@ -26,14 +27,18 @@ El siguiente esquema representa la jerarquía visual del payload. Los valores en
     "FmaPagoId": ...,
     "FechaEmision": ...,
     "FechaVencimiento": ...,
+    "MontoBruto": ...,
     "TipoTraslado": ...,
     "CompraId": ...,
     "InfoAdic": ...,
     "IdMoneda": ...,
-    "EsIvaIncluido": ...,
+    "EsIVAIncluido": ...,
     "EsCobranza": ...,
     "GuardarReceptor": ...,
     "Adenda": ...,
+    "ClausulaVenta": ...,
+    "ViaTransporte": ...,
+    "ModalidadVenta": ...,
     "Total": {
       "TpoCambio": ...,
       "TotMntNoGrv": ...,
@@ -58,6 +63,8 @@ El siguiente esquema representa la jerarquía visual del payload. Los valores en
         "NroLin": ...,
         "Codigo": ...,
         "TipoCodigo": ...,
+        "Codigo2": ...,
+        "TipoCodigo2": ...,
         "IndFactId": ...,
         "Nombre": ...,
         "Cant": ...,
@@ -82,6 +89,16 @@ El siguiente esquema representa la jerarquía visual del payload. Los valores en
         "Id": ...,
         "Razon": ...
       }
+    ],
+    "DscRcgGlobal": [
+      {
+        "TipoMovimiento": ...,
+        "Tipo": ...,
+        "Codigo": ...,
+        "Glosa": ...,
+        "Valor": ...,
+        "IndFactId": ...
+      }
     ]
   },
   "Emisor": {
@@ -99,16 +116,17 @@ El siguiente esquema representa la jerarquía visual del payload. Los valores en
     "Ciudad": ...,
     "Depto": ...,
     "CodigoPais": ...,
-    "LugarDestEnt": ...,
+    "LugarDestEnt": ...
   }
 }
 ```
+
 </details>
 
 :::note
-Cuando un campo **no sea obligatorio** (ya sea porque es opcional o porque la condición para exigirlo no se cumple), puede omitirse de la solicitud o enviarse con el valor `null`. Ambos comportamientos son equivalentes.
+Cuando un campo no sea **obligatorio**, ya sea porque es **opcional** o porque no se cumple la condición que lo exige, puede omitirse de la solicitud o enviarse con el valor `null`. Ambos comportamientos son equivalentes.
 
-Cuando un campo tenga varias condiciones de obligatoriedad, basta con que **una de ellas se cumpla** para que el campo sea requerido. Cada condición debe cumplirse completamente de forma independiente.
+Cuando un campo tenga varias **condiciones de obligatoriedad**, basta con que se cumpla una de ellas para que sea requerido. Cada condición debe cumplirse completamente de forma independiente.
 :::
 
 ### Campos de `Documento`
@@ -128,7 +146,7 @@ Cuando un campo tenga varias condiciones de obligatoriedad, basta con que **una 
 <RetencPercepFields />
 
 :::tip
-Si se informan conjuntamente los campos `Tasa` y `Monto`, la API calculará `Valor` automáticamente. En ese caso, no es necesario enviarlo.
+Si se informan conjuntamente los campos `Tasa` y `Monto`, la API calcula `Valor` automáticamente. En ese caso, no es necesario incluirlo en la solicitud.
 :::
 
 ### Campos de `Documento.Referencias[]`
@@ -136,7 +154,7 @@ Si se informan conjuntamente los campos `Tasa` y `Monto`, la API calculará `Val
 <ReferenciasFields />
 
 :::tip
-Puedes referenciar un comprobante específico mediante `Id` o enviando cada uno de sus datos. Para referencias globales, informa únicamente `Razon`.
+Es posible referenciar un comprobante específico mediante `Id` o informando sus datos. Para las referencias globales, basta con indicar `Razon`.
 :::
 
 ### Campos de `Documento.DscRcgGlobal[]`
@@ -157,7 +175,7 @@ Puedes referenciar un comprobante específico mediante `Id` o enviando cada uno 
 
 ## Errores comunes
 
-Los códigos que puede devolver este endpoint corresponden al [esquema general de errores](./error). A continuación se detallan sus causas más frecuentes y la solución recomendada en el contexto específico del envío de comprobantes.
+Los códigos que puede devolver este endpoint corresponden al [esquema general de errores](./error). A continuación se detallan las causas más frecuentes y las soluciones recomendadas para el envío de comprobantes.
 
 | Código                               | Causa                                                | Solución                                      |
 | :----------------------------------- | :--------------------------------------------------- | :-------------------------------------------- |

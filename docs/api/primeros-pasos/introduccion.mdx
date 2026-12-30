@@ -11,49 +11,50 @@ import SupportContact from "@site/src/components/SupportContact";
 
 Bienvenido a la documentación de la API de Facturación Electrónica de **Diecinueve Software**.
 
-Esta API permite centralizar tu facturación, así como gestionar los datos de tu empresa e integrarlo en tu sistema.
+Esta API permite centralizar la facturación, gestionar los datos de la empresa e integrar estas funcionalidades en sistemas externos.
 
 ## ¿Qué se puede hacer?
 
-- Enviar [comprobantes electrónicos](./referencia/tipos-de-comprobantes)
-- Consultar el estado de un comprobante enviado
-- Verificar estado operativo de la empresa (Certificado, CAEs)
+- Enviar [comprobantes electrónicos](./referencia/tipos-de-comprobantes).
+- Consultar el estado de los comprobantes enviados.
+- Verificar el estado operativo de la empresa (certificado y CAEs).
 
 ## Requisitos previos
 
-Antes de empezar a integrar, necesitas:
+Antes de comenzar la integración, es necesario:
 
 - Una empresa registrada en nuestro sistema.
-- Certificado habilitado cargado en nuestro sistema.
-- CAEs para los documentos que necesites emitir.
-- Un **API Key** para autenticar cada solicitud (ver [Autenticación](./primeros-pasos/autenticacion))
+- Un certificado digital habilitado y cargado en nuestro sistema.
+- CAEs correspondientes a los comprobantes que se necesiten emitir.
+- Una **API Key** para autenticar cada solicitud (ver [Autenticación](./primeros-pasos/autenticacion)).
 
 ## Entornos disponibles
 
-| Entorno    | Uso                                       |
-| ---------- | ----------------------------------------- |
-| Pruebas    | Pruebas de integración                    |
-| Producción | Comprobantes reales, con validez ante DGI |
+| Entorno    | Uso                                          |
+| ---------- | -------------------------------------------- |
+| Pruebas    | Pruebas de integración                       |
+| Producción | Emisión de comprobantes con validez ante DGI |
 
 :::caution
 Los comprobantes enviados al entorno de pruebas **no tienen validez fiscal**.
-Asegurate de usar la URL de producción una vez que tu integración esté lista.
+
+Es importante utilizar la URL del entorno de producción una vez que la integración esté lista.
 :::
 
 ## Formato de la API
 
-- Todas las solicitudes y respuestas usan **JSON**.
-- La autenticación se realiza mediante una API Key enviada en el header `X-API-Key`.
-- Los códigos de respuesta HTTP siguen las convenciones estándar (2xx éxito, 4xx error del cliente, 5xx error del servidor).
+- Todas las solicitudes y respuestas utilizan **JSON**.
+- La autenticación se realiza mediante una API Key enviada en el encabezado `X-API-Key`.
+- Los códigos de respuesta HTTP siguen las convenciones estándar (2xx: éxito, 4xx: error del cliente, 5xx: error del servidor).
 
-Todas las respuestas incluyen el campo `traceId`. En caso de error, contiene un identificador que permite localizar la solicitud en nuestros registros. Si tienes problemas, incluye este valor al contactar con nuestro canal de soporte para que podamos identificar el caso y ayudarte.
+Todas las respuestas incluyen el campo `traceId`. En caso de error, este campo contiene un identificador que permite localizar la solicitud en nuestros registros. Ante cualquier inconveniente, incluir este valor al contactar con nuestro canal de soporte para facilitar la identificación del caso.
 
 ## Próximos pasos
 
-1. Lee la sección de [Autenticación](./primeros-pasos/autenticacion) para obtener y usar tu API Key.
-3. Consulta la referencia de la API para el detalle de cada endpoint.
+1. Consultar la sección de [Autenticación](./primeros-pasos/autenticacion) para obtener y utilizar una API Key.
 2. Explorar las [Guías](./guias/enviar-comprobante) para consultar un ejemplo completo de envío.
+3. Consultar la referencia de la API para conocer el detalle de cada endpoint.
 
-## ¿Necesitás ayuda?
+## Soporte
 
 Para consultas durante la integración, <SupportContact />

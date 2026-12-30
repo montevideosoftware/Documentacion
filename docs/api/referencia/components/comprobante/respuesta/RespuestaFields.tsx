@@ -77,7 +77,7 @@ export default function RespuestaFields() {
         },
         {
           name: "errors",
-          type: FieldType.Object,
+          type: FieldType.Array,
           description: (
             <>
               Errores detectados durante la emisión (

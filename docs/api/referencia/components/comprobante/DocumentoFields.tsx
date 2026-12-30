@@ -190,7 +190,7 @@ export default function DocumentoFields() {
         {
           name: "CompraId",
           type: FieldType.Text,
-          description: "Identificador de la compra en tu propio sistema.",
+          description: "Identificador de la compra en el sistema de origen",
         },
         {
           name: "InfoAdic",

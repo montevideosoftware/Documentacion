@@ -8,7 +8,7 @@ sidebar_position: 4
 import Endpoint, { HttpMethod } from "@site/src/components/Endpoint";
 import APIKeyNote from "@site/src/components/APIKeyNote";
 
-Puedes consultar el estado de un comprobante para conocer su situación actual dentro del proceso de emisión. La respuesta incluye el historial de estados y, en caso de rechazo por parte de DGI, el motivo y el detalle informado.
+El estado de un comprobante permite conocer su situación actual dentro del proceso de emisión. La respuesta incluye el historial de estados y, en caso de rechazo por parte de DGI, el motivo y el detalle informados.
 
 <APIKeyNote />
 
@@ -20,18 +20,11 @@ Puedes consultar el estado de un comprobante para conocer su situación actual d
 | --------- | ----------------------------------------------------------------------------------------------------------- |
 | `id`      | Identificador del comprobante: el campo [`id`](../referencia/esquemas/enviar#id) de la respuesta del envío. |
 
-## Ejemplo con cURL
-
-```bash
-curl -X GET "https://<API_HOST>/cfes/10001/status" \
-  -H "X-API-Key: <TU_API_KEY>"
-```
-
 ## Respuesta
 
-Si la consulta fue exitosa, la API devuelve el estado actual del comprobante y su historial de estados, ordenado del más reciente al más antiguo.
+Si la consulta se procesa correctamente, la API devuelve el estado actual del comprobante y su historial, ordenado del más reciente al más antiguo.
 
-**Ejemplo: comprobante aceptado**
+### Comprobante aceptado
 
 ```json
 {
@@ -72,9 +65,9 @@ Si la consulta fue exitosa, la API devuelve el estado actual del comprobante y s
 }
 ```
 
-**Ejemplo: comprobante rechazado**
+### Comprobante rechazado
 
-Cuando un comprobante es rechazado, el historial incluye información adicional sobre el rechazo, como el código, el motivo y el detalle informado por DGI.
+Cuando un comprobante es rechazado por DGI, el historial incluye información adicional sobre el rechazo, como el código, el motivo y el detalle informado.
 
 ```json
 {
@@ -107,7 +100,7 @@ Cuando un comprobante es rechazado, el historial incluye información adicional 
 }
 ```
 
-## En caso de error
+**En caso de error:**
 
 Si no se encuentra un comprobante asociado al identificador proporcionado, la API devuelve un error.
 
@@ -132,6 +125,6 @@ Si no se encuentra un comprobante asociado al identificador proporcionado, la AP
 
 ## Próximos pasos
 
-1. Consulta la [referencia de la respuesta](../referencia/esquemas/estado-comprobante) para conocer la descripción de sus campos.
-2. Si el comprobante está pendiente de confirmación, consulta la guía para [confirmar un comprobante](./confirmar-comprobante).
-3. Si el comprobante fue rechazado, revisa el código, el motivo y el detalle incluidos en el historial para identificar el problema informado por DGI.
+- Consultar la [referencia de la respuesta](../referencia/esquemas/estado-comprobante) para conocer la descripción de sus campos.
+- Si el estado es `Guardado`, consultar la guía para [confirmar el comprobante](./confirmar-comprobante).
+- Si el comprobante fue rechazado por DGI, revisar el código, el motivo y el detalle incluidos en el historial para identificar el problema.

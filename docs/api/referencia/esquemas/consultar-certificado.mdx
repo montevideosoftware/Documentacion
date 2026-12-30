@@ -8,20 +8,20 @@ import CertificateRequestFields from "../components/CertificateRequestFields";
 
 <Pendiente />
 
-Este endpoint devuelve el estado del certificado digital cargado para la empresa asociada a la API Key utilizada.
+Este endpoint permite consultar el estado del certificado digital de la empresa asociada a la API Key utilizada.
 
 <CertificateRequestFields />
 
 #### Posibles estados del certificado
 
-| Estado               | Significado                                                                 |
-| :------------------- | :-------------------------------------------------------------------------- |
-| `CERT_OK`            | Certificado vigente, sin problemas.                                         |
-| `CERT_NOT_FOUND`     | No hay un certificado cargado.                                              |
-| `CERT_EXP`           | Vence dentro de 1 mes.                                                      |
-| `CERT_NOT_YET_VALID` | Hay un certificado cargado, pero su período de validez aún no ha comenzado. |
-| `CERT_EXPD`          | Vencido.                                                                    |
+| Estado               | Significado                                                |
+| :------------------- | :--------------------------------------------------------- |
+| `CERT_OK`            | Certificado vigente y operativo.                           |
+| `CERT_NOT_FOUND`     | No hay ningún certificado cargado.                         |
+| `CERT_EXP`           | El certificado vence dentro de un mes.                     |
+| `CERT_NOT_YET_VALID` | El período de validez del certificado aún no ha comenzado. |
+| `CERT_EXPD`          | El certificado está vencido.                               |
 
 :::caution
-Si el certificado está vencido o su vigencia aún no ha comenzado, no podrás emitir comprobantes. Si está por vencer, te recomendamos coordinar la renovación cuanto antes para evitar interrupciones.
+Si el certificado está vencido o su período de validez aún no ha comenzado, no es posible emitir comprobantes. Si está próximo a vencer, se recomienda coordinar su renovación con anticipación para evitar interrupciones.
 :::

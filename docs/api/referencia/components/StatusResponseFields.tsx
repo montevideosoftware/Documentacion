@@ -2,7 +2,7 @@ import Link from "@docusaurus/Link";
 import FieldsTable from "@site/src/components/FieldsTable";
 import { FieldColumn, FieldType } from "@site/src/models/FieldColumn";
 
-export default function StatusFields() {
+export default function StatusResponseFields() {
   return (
     <FieldsTable<FieldColumn>
       fields={[

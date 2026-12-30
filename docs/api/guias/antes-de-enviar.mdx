@@ -8,7 +8,7 @@ sidebar_position: 1
 import Endpoint, { HttpMethod } from "@site/src/components/Endpoint";
 import APIKeyNote from "@site/src/components/APIKeyNote";
 
-Antes de realizar tu primer envío, es recomendable confirmar dos cosas: que tu empresa cuenta con un **certificado vigente** y con un **CAE disponible** para el tipo de comprobante que planeas emitir. Esta página te muestra cómo verificar ambas condiciones antes de integrar el envío en sí.
+Antes de realizar el primer envío, es recomendable verificar que la empresa cuente con un **certificado vigente** y al menos un **CAE disponible** para el tipo de comprobante que se desea emitir. Esta guía explica cómo comprobar ambas condiciones antes de integrar el proceso de envío.
 
 <APIKeyNote />
 
@@ -16,7 +16,7 @@ Antes de realizar tu primer envío, es recomendable confirmar dos cosas: que tu 
 
 <Endpoint method={HttpMethod.GET} endpoint="/company/certificate" />
 
-#### Respuesta
+### Respuesta
 
 ```json
 {
@@ -29,7 +29,7 @@ Antes de realizar tu primer envío, es recomendable confirmar dos cosas: que tu 
 }
 ```
 
-**En caso de error**:
+**En caso de error:**
 
 ```json
 {
@@ -51,11 +51,11 @@ Antes de realizar tu primer envío, es recomendable confirmar dos cosas: que tu 
 
 ## CAE disponible
 
-Para emitir un comprobante, la empresa debe contar con al menos un CAE válido para el tipo de documento (`tcfe`) y serie correspondiente.
+Para emitir un comprobante, la empresa debe contar con al menos un CAE válido para el tipo de comprobante y serie correspondientes.
 
 <Endpoint method={HttpMethod.GET} endpoint="/company/caes" />
 
-#### Respuesta
+### Respuesta
 
 ```json
 {
@@ -83,7 +83,7 @@ Para emitir un comprobante, la empresa debe contar con al menos un CAE válido p
 }
 ```
 
-**En caso de error**
+**En caso de error:**
 
 ```json
 {
@@ -102,7 +102,9 @@ Para emitir un comprobante, la empresa debe contar con al menos un CAE válido p
 ```
 
 :::tip
-Sin especificar `filter`, el endpoint devuelve los últimos CAEs cargados por tipo y serie — vigentes y con problemas — sin incluir los ya reemplazados. Para otros casos, se puede agregar el parámetro a la URL, por ejemplo:
+Sin especificar el parámetro `filter`, el endpoint devuelve los últimos CAEs cargados para cada combinación de tipo de comprobante y serie, tanto válidos como aquellos que presentan problemas. Los CAEs reemplazados no se incluyen.
+
+Para modificar este comportamiento, se puede agregar el parámetro a la URL. Por ejemplo:
 
 <Endpoint
   method={HttpMethod.GET}
@@ -112,23 +114,14 @@ Sin especificar `filter`, el endpoint devuelve los últimos CAEs cargados por ti
 
 Valores posibles:
 
-- `all`: histórico completo, incluyendo CAEs ya reemplazados (pisados).
-- `valid`: solo los CAEs vigentes.
-- `issues`: solo los CAEs con problemas.
+- `all`: histórico completo, incluyendo los CAEs reemplazados.
+- `valid`: solo los CAEs válidos.
+- `issues`: solo los CAEs que presentan problemas.
   :::
-
-## ¿Todo en orden?
-
-Si hay un certificado válido y al menos un CAE disponible para el tipo de comprobante y serie que deseas emitir, ya estás en condiciones de realizar tu primer envío.
-
-:::tip
-Para conocer el detalle completo de cada campo, los códigos de respuesta HTTP y los errores más comunes, consultá:
-
-- Referencia de campos:
-  - [Consultar certificado](../referencia/esquemas/consultar-certificado)
-  - [Consultar CAEs](../referencia/esquemas/consultar-caes)
-    :::
 
 ## Próximos pasos
 
+- Revisar las referencias para conocer el detalle de los campos, los códigos de respuesta HTTP y los errores más comunes:
+  - [Consultar certificado](../referencia/esquemas/consultar-certificado)
+  - [Consultar CAEs](../referencia/esquemas/consultar-caes)
 - Continuar con la guía sobre [cómo enviar un comprobante](./enviar-comprobante), donde se presenta un ejemplo completo del proceso.

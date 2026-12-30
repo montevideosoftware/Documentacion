@@ -14,7 +14,7 @@ export default function RetencPercepFields() {
           name: "Codigo",
           type: FieldType.Text,
           required: FieldRequirement.Conditional,
-          description: "Código de la retención/percepción.",
+          description: "Código de la retención o percepción.",
           conditions: [
             optionalIf(
               <>
@@ -31,13 +31,13 @@ export default function RetencPercepFields() {
         {
           name: "Tasa",
           type: FieldType.Decimal,
-          description: "Tasa de la retención/percepción.",
+          description: "Tasa de la retención o percepción.",
         },
         {
           name: "Monto",
           type: FieldType.Decimal,
           required: FieldRequirement.Conditional,
-          description: "Monto de la retención/percepción.",
+          description: "Monto de la retención o percepción.",
           conditions: [
             requiredIf(
               <>
@@ -51,7 +51,7 @@ export default function RetencPercepFields() {
           name: "Valor",
           type: FieldType.Decimal,
           required: FieldRequirement.Conditional,
-          description: "Valor de la retención/percepción.",
+          description: "Valor de la retención o percepción.",
           conditions: [
             requiredIf(
               <>
@@ -64,7 +64,7 @@ export default function RetencPercepFields() {
         {
           name: "InfoAdicional",
           type: FieldType.Text,
-          description: "Otra información relativa a la retención/percepción.",
+          description: "Otra información relativa a la retención o percepción.",
         },
       ]}
     />

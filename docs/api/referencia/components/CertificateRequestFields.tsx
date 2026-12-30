@@ -10,14 +10,15 @@ export default function CertificateRequestFields() {
           name: "validFrom",
           type: FieldType.DateTime,
           description:
-            "Fecha desde la cual el certificado es válido (incluida).",
+            "Fecha desde la cual el certificado es válido (inclusive).",
         },
         {
           name: "validTo",
           type: FieldType.DateTime,
           description:
-            "Fecha hasta la cual el certificado es válido (incluida).",
+            "Fecha hasta la cual el certificado es válido (inclusive).",
         },
+
         {
           name: "code",
           type: FieldType.Text,
