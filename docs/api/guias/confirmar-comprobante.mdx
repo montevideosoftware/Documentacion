@@ -6,10 +6,11 @@ sidebar_position: 3
 ---
 
 import Endpoint, { HttpMethod } from "@site/src/components/Endpoint";
+import APIKeyNote from "@site/src/components/APIKeyNote";
 
 Cuando envías un comprobante a la API, este queda registrado, pero no se envía inmediatamente a DGI. Para continuar con su procesamiento, debes **confirmarlo** mediante una petición adicional. Esto te permite verificar la información antes de autorizar su envío.
 
-> Todos los endpoints requieren incluir el encabezado X-API-Key. Si aún no configuraste la autenticación, consulta la guía de ([Autenticación](../primeros-pasos/autenticacion)).
+<APIKeyNote />
 
 ## ¿Por qué hay que confirmar?
 
